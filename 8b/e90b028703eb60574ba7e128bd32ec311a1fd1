@@ -1,0 +1,25 @@
+.github/workflows/release.yml
+  s_e2651f70d64682::t_6635c44cf45532 1-19
+CHANGELOG.md
+  s_e2651f70d64682::t_4a5d67389b865e 1-17
+README.md
+  s_e2651f70d64682::t_6d0a02dde1e8af 3-4
+scripts/release.py
+  s_e2651f70d64682::t_adad3221632bfc 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8be90b028703eb60574ba7e128bd32ec311a1fd1",
+  "prompts": {},
+  "sessions": {
+    "s_e2651f70d64682": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25891-ef48-7883-8b07-1c144dbe8c12",
+        "model": "unknown"
+      },
+      "human_author": "fuzhangbin <sprout@sproutdeMacBook-Pro.local>"
+    }
+  }
+}
