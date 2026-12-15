@@ -1,5 +1,7 @@
 # smell
 
+[最新发布](https://github.com/zeb9518/semll/releases/latest) · [版本记录与发布步骤](CHANGELOG.md)
+
 Telegram 多群财经情报项目。前端采用 Next.js + HeroUI，后端采用 FastAPI + LangChain + LangGraph。当前可通过本地页面登录 Telegram、选择多个群组或频道、启停监听并查看持久化原文。
 
 界面提供「消息」「风向分析」「设置」三个顶部入口。「消息」分页展示采集原文，以 HeroUI Chip 显示股票/话题标签，长文可在 Modal 中阅读；「风向分析」是独立卡片页面，HeroUI 彩色标签区分利好、利空、中性、分歧与不确定；用量移到「设置 → 账号」；「设置」按 Telegram、AI、消息、账号分组，统一管理连接、监听、分析策略、多模型配置、用量、广告过滤和刷新间隔。组件采用原生 HeroUI 交互与黑白灰主题变量，操作图标采用项目已有的 Lucide。
