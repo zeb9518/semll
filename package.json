@@ -1,0 +1,24 @@
+{
+  "name": "smell",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26.14.0 <27",
+    "pnpm": ">=12.26.0 <13"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "pnpm --filter @smell/web dev",
+    "dev:api": "node scripts/backend.mjs run uvicorn smell.main:app --reload --host 127.0.0.1 --port 8100",
+    "dev:analysis": "node scripts/backend.mjs run python -m smell.analysis.worker",
+    "build": "pnpm --filter @smell/web build",
+    "typecheck": "pnpm --filter @smell/web typecheck",
+    "lint": "pnpm --filter @smell/web lint",
+    "test:api": "node scripts/backend.mjs run pytest",
+    "check:api": "node scripts/backend.mjs run ruff check .",
+    "setup:api": "node scripts/backend.mjs sync --locked --all-groups",
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose stop postgres redis"
+  }
+}

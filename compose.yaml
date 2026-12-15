@@ -1,0 +1,154 @@
+name: smell
+
+services:
+  postgres:
+    image: postgres:19.0-trixie
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smell}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smell_local_only}
+      POSTGRES_DB: ${POSTGRES_DB:-smell}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:8.12.1-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-56380}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    profiles: [app]
+    build:
+      context: ./services/backend
+    environment: &backend_environment
+      APP_ENV: development
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-smell}:${POSTGRES_PASSWORD:-smell_local_only}@postgres:5432/${POSTGRES_DB:-smell}
+      REDIS_URL: redis://redis:6379/0
+      ENABLE_LIVE_MODEL: ${ENABLE_LIVE_MODEL:-false}
+      ENABLE_COLLECTOR: ${ENABLE_COLLECTOR:-false}
+      ENABLE_WORKER: ${ENABLE_WORKER:-false}
+      MODEL_NAME: ${MODEL_NAME:-}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+      MODEL_SETTINGS_PATH: /data/settings/model.credentials.json
+      TG_API_ID: ${TG_API_ID:-}
+      TG_API_HASH: ${TG_API_HASH:-}
+      TG_SESSION_PATH: /data/telegram/smell
+    ports:
+      - "127.0.0.1:8100:8000"
+    volumes:
+      - telegram_session:/data/telegram
+      - model_settings:/data/settings
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_BASE_URL: http://api:8000
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  collector:
+    profiles: [integration]
+    build:
+      context: ./services/backend
+    command: ["python", "-m", "smell.collector"]
+    environment:
+      <<: *backend_environment
+      ENABLE_COLLECTOR: ${ENABLE_COLLECTOR:-false}
+      TG_API_ID: ${TG_API_ID:-}
+      TG_API_HASH: ${TG_API_HASH:-}
+      TG_CHAT_IDS: ${TG_CHAT_IDS:-[]}
+      TG_SESSION_PATH: /data/telegram/smell
+    volumes:
+      - telegram_session:/data/telegram
+    stdin_open: true
+    tty: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    profiles: [app, integration]
+    build:
+      context: ./services/backend
+    command: ["python", "-m", "smell.worker"]
+    environment:
+      <<: *backend_environment
+      ENABLE_WORKER: "true"
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  analysis-worker:
+    profiles: [app]
+    build:
+      context: ./services/backend
+    command: ["python", "-m", "smell.analysis.worker"]
+    environment:
+      <<: *backend_environment
+    volumes:
+      - model_settings:/data/settings:ro
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    profiles: [app, integration]
+    build:
+      context: ./services/backend
+    command: ["python", "-m", "smell.db"]
+    environment:
+      <<: *backend_environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  telegram_session:
+  model_settings:

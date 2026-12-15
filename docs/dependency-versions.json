@@ -1,0 +1,310 @@
+{
+  "checkedOn": "2026-12-07",
+  "policy": "Latest stable direct dependencies, pinned exactly. Transitive dependencies are resolved by lockfiles.",
+  "packages": [
+    {
+      "ecosystem": "npm",
+      "name": "@heroui/react",
+      "pinned": "3.2.8",
+      "url": "https://registry.npmjs.org/%40heroui%2Freact/latest",
+      "latest": "3.2.8",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@heroui/styles",
+      "pinned": "3.2.8",
+      "url": "https://registry.npmjs.org/%40heroui%2Fstyles/latest",
+      "latest": "3.2.8",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@internationalized/date",
+      "pinned": "3.12.4",
+      "url": "https://registry.npmjs.org/%40internationalized%2Fdate/latest",
+      "latest": "3.12.4",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-aria/ssr",
+      "pinned": "3.10.1",
+      "url": "https://registry.npmjs.org/%40react-aria%2Fssr/latest",
+      "latest": "3.10.1",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@react-aria/utils",
+      "pinned": "3.34.1",
+      "url": "https://registry.npmjs.org/%40react-aria%2Futils/latest",
+      "latest": "3.34.1",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-query",
+      "pinned": "5.108.6",
+      "url": "https://registry.npmjs.org/%40tanstack%2Freact-query/latest",
+      "latest": "5.108.6",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lucide-react",
+      "pinned": "1.88.0",
+      "url": "https://registry.npmjs.org/lucide-react/latest",
+      "latest": "1.88.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "next",
+      "pinned": "16.5.0",
+      "url": "https://registry.npmjs.org/next/latest",
+      "latest": "16.5.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "pinned": "19.3.1",
+      "url": "https://registry.npmjs.org/react/latest",
+      "latest": "19.3.1",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-aria",
+      "pinned": "3.54.0",
+      "url": "https://registry.npmjs.org/react-aria/latest",
+      "latest": "3.54.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-aria-components",
+      "pinned": "1.23.0",
+      "url": "https://registry.npmjs.org/react-aria-components/latest",
+      "latest": "1.23.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "pinned": "19.3.1",
+      "url": "https://registry.npmjs.org/react-dom/latest",
+      "latest": "19.3.1",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@biomejs/biome",
+      "pinned": "2.6.10",
+      "url": "https://registry.npmjs.org/%40biomejs%2Fbiome/latest",
+      "latest": "2.6.10",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tailwindcss/postcss",
+      "pinned": "4.3.5",
+      "url": "https://registry.npmjs.org/%40tailwindcss%2Fpostcss/latest",
+      "latest": "4.3.5",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/node",
+      "pinned": "26.6.11",
+      "url": "https://registry.npmjs.org/%40types%2Fnode/latest",
+      "latest": "26.6.11",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "pinned": "19.3.3",
+      "url": "https://registry.npmjs.org/%40types%2Freact/latest",
+      "latest": "19.3.3",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "pinned": "19.3.0",
+      "url": "https://registry.npmjs.org/%40types%2Freact-dom/latest",
+      "latest": "19.3.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "pinned": "4.3.5",
+      "url": "https://registry.npmjs.org/tailwindcss/latest",
+      "latest": "4.3.5",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "pinned": "7.0.2",
+      "url": "https://registry.npmjs.org/typescript/latest",
+      "latest": "7.0.2",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node",
+      "pinned": "26.14.0",
+      "url": "https://registry.npmjs.org/node/latest",
+      "latest": "26.14.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pnpm",
+      "pinned": "12.26.0",
+      "url": "https://registry.npmjs.org/pnpm/latest",
+      "latest": "12.26.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "fastapi",
+      "pinned": "0.165.2",
+      "url": "https://pypi.org/pypi/fastapi/json",
+      "latest": "0.165.2",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "uvicorn",
+      "pinned": "0.55.0",
+      "url": "https://pypi.org/pypi/uvicorn/json",
+      "latest": "0.55.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic",
+      "pinned": "2.14.4",
+      "url": "https://pypi.org/pypi/pydantic/json",
+      "latest": "2.14.4",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic-settings",
+      "pinned": "2.16.4",
+      "url": "https://pypi.org/pypi/pydantic-settings/json",
+      "latest": "2.16.4",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "langchain",
+      "pinned": "1.5.2",
+      "url": "https://pypi.org/pypi/langchain/json",
+      "latest": "1.5.2",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "langgraph",
+      "pinned": "1.2.25",
+      "url": "https://pypi.org/pypi/langgraph/json",
+      "latest": "1.2.25",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "langchain-openai",
+      "pinned": "1.8.7",
+      "url": "https://pypi.org/pypi/langchain-openai/json",
+      "latest": "1.8.7",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "telethon",
+      "pinned": "1.46.0",
+      "url": "https://pypi.org/pypi/telethon/json",
+      "latest": "1.46.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "redis",
+      "pinned": "8.2.0",
+      "url": "https://pypi.org/pypi/redis/json",
+      "latest": "8.2.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "sqlalchemy",
+      "pinned": "2.1.10",
+      "url": "https://pypi.org/pypi/sqlalchemy/json",
+      "latest": "2.1.10",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "asyncpg",
+      "pinned": "0.32.0",
+      "url": "https://pypi.org/pypi/asyncpg/json",
+      "latest": "0.32.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "httpx",
+      "pinned": "0.29.0",
+      "url": "https://pypi.org/pypi/httpx/json",
+      "latest": "0.29.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest",
+      "pinned": "9.2.0",
+      "url": "https://pypi.org/pypi/pytest/json",
+      "latest": "9.2.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest-asyncio",
+      "pinned": "1.5.0",
+      "url": "https://pypi.org/pypi/pytest-asyncio/json",
+      "latest": "1.5.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "ruff",
+      "pinned": "0.17.6",
+      "url": "https://pypi.org/pypi/ruff/json",
+      "latest": "0.17.6",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "hatchling",
+      "pinned": "1.33.0",
+      "url": "https://pypi.org/pypi/hatchling/json",
+      "latest": "1.33.0",
+      "matches": true
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "uv",
+      "pinned": "0.13.13",
+      "url": "https://pypi.org/pypi/uv/json",
+      "latest": "0.13.13",
+      "matches": true
+    }
+  ]
+}
